@@ -1,0 +1,35 @@
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct PageId(pub u64);
+
+pub const PAGE_SIZE: usize = 8192;
+pub const PAGE_HEADER_SIZE: usize = 24;
+pub const PAGE_PAYLOAD_SIZE = PAGE_SIZE - PAGE_HEADER_SIZE;
+
+#[derive(Clone)]
+pub struct Page(pub Box<[u8; PAGE_SIZE]>);
+
+impl Page {
+    pub fn zeroed() -> Self {
+        Self(Box::new([0; PAGE_SIZE]))
+    }
+}
+
+#[repr(C)]
+pub struct PageHeader {
+    pub checksum: u32,
+    pub page_id: PageId,
+    pub page_type: PageType,
+    pub flags: u8,
+    pub free_space: u16,
+    pub lsn: u64,
+}
+
+#[repr(u8)]
+pub enum PageType {
+    Meta = 0,
+    BTreeInternal = 1,
+    BTreeLeaf = 2,
+    Heap = 3,
+    Overflow = 4,
+    FreeSpace = 255,
+}

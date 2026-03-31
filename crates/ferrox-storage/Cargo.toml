@@ -1,0 +1,12 @@
+[package]
+name = "ferrox-storage"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ferrox-core = { path = "../ferrox-core" }
+thiserror = { workspace = true }
+crc32fast = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.27.0"
