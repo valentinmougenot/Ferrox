@@ -7,6 +7,7 @@ edition = "2024"
 ferrox-core = { path = "../ferrox-core" }
 thiserror = { workspace = true }
 crc32fast = { workspace = true }
+parking_lot = { workspace = true }
 
 [dev-dependencies]
 tempfile = "3.27.0"

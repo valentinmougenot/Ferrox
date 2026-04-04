@@ -1,5 +1,3 @@
-use crate::frame::Frame;
-
 mod lru;
 
 pub trait Eviction {

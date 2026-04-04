@@ -1,6 +1,7 @@
-use std::{fs::File, os::unix::fs::FileExt, path::Path, sync::Mutex};
+use std::{fs::File, os::unix::fs::FileExt, path::Path};
 
 use ferrox_core::{PAGE_SIZE, Page, PageHeader, PageId, PageType};
+use parking_lot::Mutex;
 
 use crate::{PageStoreError, error::Result, traits::PageStore};
 
@@ -103,7 +104,7 @@ impl PageStore for FilePageStore {
     }
 
     fn allocate_page(&self) -> Result<PageId> {
-        let mut meta = self.meta.lock().unwrap();
+        let mut meta = self.meta.lock();
         if let Some(page_id) = meta.free_list.pop() {
             let mut page = self.read_page(PageId(0))?;
             page.write_meta(meta.page_count, &meta.free_list);
@@ -135,7 +136,7 @@ impl PageStore for FilePageStore {
     }
 
     fn free_page(&self, page_id: PageId) -> Result<()> {
-        let mut meta = self.meta.lock().unwrap();
+        let mut meta = self.meta.lock();
         if meta.free_list.contains(&page_id) {
             Err(PageStoreError::PageAlreadyFree(page_id))
         } else if page_id.0 >= meta.page_count {
@@ -162,7 +163,7 @@ impl PageStore for FilePageStore {
     }
 
     fn page_count(&self) -> u64 {
-        self.meta.lock().unwrap().page_count
+        self.meta.lock().page_count
     }
 }
 
