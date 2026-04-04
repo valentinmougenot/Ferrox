@@ -2,7 +2,7 @@ use std::{collections::HashMap, sync::RwLock};
 
 use ferrox_core::{Page, PageId};
 
-use crate::{PageStoreError, Result, traits::PageStore};
+use crate::{PageStoreError, error::Result, traits::PageStore};
 
 pub struct InMemoryPageStore {
     pages: RwLock<HashMap<PageId, Page>>,

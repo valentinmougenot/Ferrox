@@ -1,4 +1,4 @@
-use crate::Result;
+use crate::error::Result;
 use ferrox_core::{Page, PageId};
 
 pub trait PageStore: Send + Sync {

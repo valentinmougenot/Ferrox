@@ -2,7 +2,7 @@ use std::{fs::File, os::unix::fs::FileExt, path::Path, sync::Mutex};
 
 use ferrox_core::{PAGE_SIZE, Page, PageHeader, PageId, PageType};
 
-use crate::{PageStoreError, Result, traits::PageStore};
+use crate::{PageStoreError, error::Result, traits::PageStore};
 
 struct Meta {
     page_count: u64,

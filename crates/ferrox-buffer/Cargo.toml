@@ -1,0 +1,10 @@
+[package]
+name = "ferrox-buffer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ferrox-core = { path = "../ferrox-core" }
+ferrox-storage = { path = "../ferrox-storage" }
+parking_lot = { workspace = true }
+thiserror = { workspace = true }
